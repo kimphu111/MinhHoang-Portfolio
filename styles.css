@@ -321,13 +321,22 @@ body {
     padding: 8px 12px;
     border-radius: 25px;
     backdrop-filter: blur(10px);
-    opacity: 0;
-    transition: opacity 0.3s ease;
+    opacity: 1;
+    transition: opacity 0.4s ease, visibility 0.4s ease;
     z-index: 10;
+    visibility: visible;
+}
+
+/* Hidden state for controls */
+.video-controls.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
 }
 
 .main-video:hover .video-controls {
     opacity: 1;
+    visibility: visible;
 }
 
 .video-controls:hover {
@@ -401,12 +410,25 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    opacity: 0;
-    transition: opacity 0.3s ease;
+    opacity: 1;
+    transition: opacity 0.4s ease, visibility 0.4s ease, transform 0.3s ease, background 0.3s ease, border 0.3s ease;
     cursor: pointer;
     z-index: 5;
     backdrop-filter: blur(10px);
     border: 3px solid rgba(42, 230, 255, 0.5);
+    visibility: visible;
+}
+
+/* Hidden state for pause overlay */
+.video-pause-overlay.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.main-video:hover .video-pause-overlay {
+    opacity: 1;
+    visibility: visible;
 }
 
 .main-video:hover .video-pause-overlay {
@@ -755,9 +777,6 @@ body {
 /* ========================================
    SOCIAL MEDIA SECTION
 ======================================== */
-
-.social-media {
-}
 
 .social-media h3 {
     font-size: clamp(1.2rem, 2.5vw, 1.6rem);

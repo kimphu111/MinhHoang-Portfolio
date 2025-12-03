@@ -3,15 +3,16 @@ document.addEventListener('DOMContentLoaded', function() {
     initScrollAnimations();
     initSmoothScrolling();
     initVideoHandling();
+    initVideoControlsVisibility(); // Initialize video controls auto-hide
     initContactAnimations();
     initHeaderAnimations();
     initMiniHeader();
     initProjectSwitcher();
     
-    // Auto-generate thumbnails from videos (reduced delay from 500ms to 100ms)
+    // Ultra-fast thumbnail generation (reduced from 100ms to 50ms)
     setTimeout(() => {
         loadAllThumbnailsFromVideos();
-    }, 100);
+    }, 50);
     
     // console.log('Portfolio website loaded successfully!');
 });
@@ -142,11 +143,120 @@ function initVideoHandling() {
     });
 }
 
+// ========================================
+// VIDEO CONTROLS VISIBILITY & AUTO-HIDE
+// ========================================
+
+// Store timeout IDs for each video container
+const videoControlsTimeouts = new Map();
+
+// Initialize video controls visibility tracking
+function initVideoControlsVisibility() {
+    const videoContainers = document.querySelectorAll('.main-video-container');
+    
+    videoContainers.forEach(container => {
+        const videoControls = container.querySelector('.video-controls');
+        const pauseOverlay = container.querySelector('.video-pause-overlay');
+        
+        if (!videoControls || !pauseOverlay) return;
+        
+        // Set initial state: controls hidden
+        videoControls.classList.add('hidden');
+        pauseOverlay.classList.add('hidden');
+        
+        // Show controls on hover
+        container.addEventListener('mouseenter', () => {
+            showVideoControls(container);
+        });
+        
+        // Hide controls when mouse leaves
+        container.addEventListener('mouseleave', () => {
+            hideVideoControls(container);
+        });
+        
+        // Toggle controls on tap/click (mobile friendly)
+        container.addEventListener('click', (e) => {
+            // Don't toggle if clicking on controls themselves
+            if (e.target.closest('.video-controls') || e.target.closest('.video-pause-overlay')) {
+                return;
+            }
+            
+            // Toggle visibility
+            if (videoControls.classList.contains('hidden')) {
+                showVideoControls(container);
+            } else {
+                hideVideoControls(container);
+            }
+        });
+        
+        // For desktop: Keep controls visible while interacting with them
+        videoControls.addEventListener('mouseenter', () => {
+            clearControlsTimeout(container);
+        });
+        
+        videoControls.addEventListener('mouseleave', () => {
+            startControlsAutoHide(container);
+        });
+        
+        // On mobile: touching controls should keep them visible but reset timer
+        videoControls.addEventListener('touchstart', (e) => {
+            e.stopPropagation(); // Prevent container click
+            startControlsAutoHide(container);
+        }, { passive: true });
+    });
+}
+
+function showVideoControls(container) {
+    const videoControls = container.querySelector('.video-controls');
+    const pauseOverlay = container.querySelector('.video-pause-overlay');
+    
+    if (videoControls) videoControls.classList.remove('hidden');
+    if (pauseOverlay) pauseOverlay.classList.remove('hidden');
+    
+    // Start auto-hide timer (2 seconds)
+    startControlsAutoHide(container);
+}
+
+function hideVideoControls(container) {
+    const videoControls = container.querySelector('.video-controls');
+    const pauseOverlay = container.querySelector('.video-pause-overlay');
+    
+    if (videoControls) videoControls.classList.add('hidden');
+    if (pauseOverlay) pauseOverlay.classList.add('hidden');
+    
+    // Clear any existing timeout
+    clearControlsTimeout(container);
+}
+
+function startControlsAutoHide(container) {
+    // Clear any existing timeout first
+    clearControlsTimeout(container);
+    
+    // Set new timeout to hide after 2 seconds
+    const timeoutId = setTimeout(() => {
+        hideVideoControls(container);
+    }, 2000);
+    
+    videoControlsTimeouts.set(container, timeoutId);
+}
+
+function clearControlsTimeout(container) {
+    const timeoutId = videoControlsTimeouts.get(container);
+    if (timeoutId) {
+        clearTimeout(timeoutId);
+        videoControlsTimeouts.delete(container);
+    }
+}
+
 // Volume Control Functions
-function toggleMute(videoId) {
+function toggleMute(videoId, event) {
     const video = document.getElementById(videoId);
     const volumeBtn = video.parentElement.querySelector('.volume-btn i');
     const volumeSlider = video.parentElement.querySelector('.volume-slider');
+    const container = video.closest('.main-video-container');
+    
+    // Stop event propagation to prevent container click
+    if (event) event.stopPropagation();
     
     if (video.muted) {
         video.muted = false;
@@ -156,12 +266,19 @@ function toggleMute(videoId) {
         video.muted = true;
         volumeBtn.className = 'fas fa-volume-mute';
     }
+    
+    // Reset auto-hide timer when interacting
+    if (container) startControlsAutoHide(container);
 }
 
 // Play/Pause Toggle Function
-function togglePlayPause(videoId) {
+function togglePlayPause(videoId, event) {
     const video = document.getElementById(videoId);
     const pauseOverlay = video.parentElement.querySelector('.video-pause-overlay i');
+    const container = video.closest('.main-video-container');
+    
+    // Stop event propagation to prevent container click
+    if (event) event.stopPropagation();
     
     if (video.paused) {
         video.play();
@@ -170,16 +287,26 @@ function togglePlayPause(videoId) {
         video.pause();
         pauseOverlay.className = 'fas fa-play';
     }
+    
+    // Reset auto-hide timer when interacting
+    if (container) startControlsAutoHide(container);
 }
 
-function changeVolume(videoId, value) {
+function changeVolume(videoId, value, event) {
     const video = document.getElementById(videoId);
     const volumeBtn = video.parentElement.querySelector('.volume-btn i');
+    const container = video.closest('.main-video-container');
+    
+    // Stop event propagation to prevent container click
+    if (event) event.stopPropagation();
     
     video.volume = value / 100;
     video.muted = false;
     
     updateVolumeIcon(video, volumeBtn);
+    
+    // Reset auto-hide timer when interacting
+    if (container) startControlsAutoHide(container);
 }
 
 function updateVolumeIcon(video, volumeBtn) {
@@ -543,8 +670,8 @@ function generateSimpleThumbnail(videoSrc, callback) {
     
     video.addEventListener('loadedmetadata', function() {
         if (processed) return;
-        // Seek to 0.5 second for faster thumbnail generation
-        const seekTime = Math.min(0.5, video.duration * 0.15);
+        // Seek to 0.3 second for even faster thumbnail generation (reduced from 0.5)
+        const seekTime = Math.min(0.3, video.duration * 0.1);
         video.currentTime = seekTime;
     });
     
@@ -556,11 +683,15 @@ function generateSimpleThumbnail(videoSrc, callback) {
         
         try {
             const canvas = document.createElement('canvas');
-            const ctx = canvas.getContext('2d', { alpha: false });
+            const ctx = canvas.getContext('2d', { 
+                alpha: false,
+                willReadFrequently: false,
+                desynchronized: true // Enable faster rendering
+            });
             
-            // Smaller canvas size for faster processing (240x135 instead of 300x169)
-            canvas.width = 240;
-            canvas.height = 135;
+            // Even smaller canvas for project 3 optimization (200x112 instead of 240x135)
+            canvas.width = 200;
+            canvas.height = 112;
             
             // Calculate aspect ratio
             const videoRatio = video.videoWidth / video.videoHeight;
@@ -589,15 +720,15 @@ function generateSimpleThumbnail(videoSrc, callback) {
             // Draw video frame
             ctx.drawImage(video, offsetX, offsetY, drawWidth, drawHeight);
             
-            // Convert to data URL with lower quality for faster processing (0.5 instead of 0.6)
-            const thumbnailUrl = canvas.toDataURL('image/jpeg', 0.5);
+            // Convert to data URL with very low quality for maximum speed (0.4 instead of 0.5)
+            const thumbnailUrl = canvas.toDataURL('image/jpeg', 0.4);
             callback(thumbnailUrl);
         } catch (error) {
             console.error('Error generating thumbnail:', error);
             callback(null);
         }
         
-        // Cleanup
+        // Cleanup immediately
         video.src = '';
         video.load();
     });
@@ -613,13 +744,13 @@ function generateSimpleThumbnail(videoSrc, callback) {
     // Set video source
     video.src = videoSrc;
     
-    // Reduce timeout to 1.5 seconds (even faster fail)
+    // Reduce timeout to 1 second for ultra-fast fail (reduced from 1.5s)
     timeoutId = setTimeout(() => {
         if (processed) return;
         processed = true;
         console.warn('Thumbnail generation timeout for:', videoSrc);
         callback(null);
-    }, 1500);
+    }, 1000);
 }
 
 // Function to generate thumbnail from video with smart frame detection
@@ -1248,9 +1379,9 @@ function generateAllThumbnails() {
     
     let totalGenerated = 0;
     let totalFailed = 0;
-    const totalThumbnails = 13; // Updated to 13 (4+3+4+3 = 14, but project 3 has 4 videos now)
+    const totalThumbnails = 13; // Updated to 13 (3+3+4+3)
     
-    // Generate thumbnails for each project (sequential để tránh overload)
+    // Generate thumbnails for each project (parallel for faster loading)
     Object.keys(projectVideos).forEach((projectNum, projectIndex) => {
         const thumbnails = document.querySelectorAll(`[data-project="${projectNum}"] .thumbnail-img`);
         const videos = projectVideos[projectNum];
@@ -1261,7 +1392,7 @@ function generateAllThumbnails() {
                 thumbnails[videoIndex].style.opacity = '0.5';
                 thumbnails[videoIndex].style.filter = 'brightness(0.6)';
                 
-                // Stagger generation để tránh load cùng lúc
+                // Ultra-fast stagger: only 50ms between thumbnails (reduced from 150ms)
                 setTimeout(() => {
                     generateSimpleThumbnail(videoSrc, function(thumbnailUrl) {
                         totalGenerated++;
@@ -1284,7 +1415,7 @@ function generateAllThumbnails() {
                             // console.log(`🎉 Thumbnail generation complete! ✅ ${totalThumbnails - totalFailed}/${totalThumbnails} successful`);
                         }
                     });
-                }, (projectIndex * 3 + videoIndex) * 150); // 150ms delay between each thumbnail
+                }, (projectIndex * 2 + videoIndex) * 50); // Ultra-fast: 50ms delay between each thumbnail
             }
         });
     });
@@ -1402,10 +1533,10 @@ function loadAllThumbnailsFromVideos() {
     let errorCount = 0;
     const totalCount = allThumbnailItems.length;
     
-    // Prioritize visible thumbnails first (lazy loading with larger margin)
+    // Prioritize visible thumbnails first (lazy loading with optimized margin)
     const observerOptions = {
         root: null,
-        rootMargin: '100px', // Increased from 50px for earlier loading
+        rootMargin: '200px', // Increased from 100px for much earlier loading
         threshold: 0.01
     };
     
@@ -1418,9 +1549,9 @@ function loadAllThumbnailsFromVideos() {
                 
                 // Only load if not already loaded
                 if (img && videoSrc && img.src.includes('data:image/gif')) {
-                    // Show loading state
-                    img.style.opacity = '0.4';
-                    img.style.filter = 'blur(3px)';
+                    // Show minimal loading state (reduced blur for faster perceived performance)
+                    img.style.opacity = '0.5';
+                    img.style.filter = 'blur(1px)';
                     thumbnailItem.style.cursor = 'wait';
                     
                     // Generate thumbnail from video

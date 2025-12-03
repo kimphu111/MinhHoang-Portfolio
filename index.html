@@ -78,15 +78,15 @@
                         <video id="mainVideo3" autoplay muted loop playsinline>
                             <source src="./assets/CHILLCUNGLGTV/C1.mp4" type="video/mp4">
                         </video>
-                        <div class="video-pause-overlay" onclick="togglePlayPause('mainVideo3')">
+                        <div class="video-pause-overlay" onclick="togglePlayPause('mainVideo3', event)">
                             <i class="fas fa-pause"></i>
                         </div>
                         <div class="video-controls">
-                            <button class="volume-btn" onclick="toggleMute('mainVideo3')">
+                            <button class="volume-btn" onclick="toggleMute('mainVideo3', event)">
                                 <i class="fas fa-volume-mute"></i>
                             </button>
                             <input type="range" class="volume-slider" min="0" max="100" value="0" 
-                                   onchange="changeVolume('mainVideo3', this.value)">
+                                   onchange="changeVolume('mainVideo3', this.value, event)">
                         </div>
                     </div>
                     <div class="main-content">
@@ -125,15 +125,15 @@
                         <video id="mainVideo2" autoplay muted loop playsinline>
                             <source src="./assets/GENZVIET/G1.mp4" type="video/mp4">
                         </video>
-                        <div class="video-pause-overlay" onclick="togglePlayPause('mainVideo2')">
+                        <div class="video-pause-overlay" onclick="togglePlayPause('mainVideo2', event)">
                             <i class="fas fa-pause"></i>
                         </div>
                         <div class="video-controls">
-                            <button class="volume-btn" onclick="toggleMute('mainVideo2')">
+                            <button class="volume-btn" onclick="toggleMute('mainVideo2', event)">
                                 <i class="fas fa-volume-mute"></i>
                             </button>
                             <input type="range" class="volume-slider" min="0" max="100" value="0" 
-                                   onchange="changeVolume('mainVideo2', this.value)">
+                                   onchange="changeVolume('mainVideo2', this.value, event)">
                         </div>
                     </div>
                     <div class="main-content">
@@ -172,15 +172,15 @@
                         <video id="mainVideo4" autoplay muted loop playsinline>
                             <source src="./assets/THEGIOIIMPLANT/T1.mp4" type="video/mp4">
                         </video>
-                        <div class="video-pause-overlay" onclick="togglePlayPause('mainVideo4')">
+                        <div class="video-pause-overlay" onclick="togglePlayPause('mainVideo4', event)">
                             <i class="fas fa-pause"></i>
                         </div>
                         <div class="video-controls">
-                            <button class="volume-btn" onclick="toggleMute('mainVideo4')">
+                            <button class="volume-btn" onclick="toggleMute('mainVideo4', event)">
                                 <i class="fas fa-volume-mute"></i>
                             </button>
                             <input type="range" class="volume-slider" min="0" max="100" value="0" 
-                                   onchange="changeVolume('mainVideo4', this.value)">
+                                   onchange="changeVolume('mainVideo4', this.value, event)">
                         </div>
                     </div>
                     <div class="main-content">
@@ -219,15 +219,15 @@
                         <video id="mainVideo1" autoplay muted loop playsinline>
                             <source src="./assets/MINH TUẤN MOBILE/M1.mp4" type="video/mp4">
                         </video>
-                        <div class="video-pause-overlay" onclick="togglePlayPause('mainVideo1')">
+                        <div class="video-pause-overlay" onclick="togglePlayPause('mainVideo1', event)">
                             <i class="fas fa-pause"></i>
                         </div>
                         <div class="video-controls">
-                            <button class="volume-btn" onclick="toggleMute('mainVideo1')">
+                            <button class="volume-btn" onclick="toggleMute('mainVideo1', event)">
                                 <i class="fas fa-volume-mute"></i>
                             </button>
                             <input type="range" class="volume-slider" min="0" max="100" value="0" 
-                                   onchange="changeVolume('mainVideo1', this.value)">
+                                   onchange="changeVolume('mainVideo1', this.value, event)">
                         </div>
                     </div>
                     <div class="main-content">
