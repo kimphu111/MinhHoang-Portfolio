@@ -721,9 +721,33 @@ body {
 
 .info-item p {
     font-size: 1rem;
-    color: #FFFFFF;
+    color: #FFFFFF !important;
     font-weight: 500;
     margin: 0;
+}
+
+/* Fix for phone number auto-detection on mobile */
+.info-item p a,
+.info-item a {
+    color: #FFFFFF !important;
+    text-decoration: none !important;
+    pointer-events: auto;
+}
+
+.info-item p a:visited,
+.info-item a:visited {
+    color: #FFFFFF !important;
+}
+
+/* Prevent phone number from being styled as link */
+.no-link {
+    color: #FFFFFF !important;
+    text-decoration: none !important;
+    pointer-events: none;
+    user-select: text;
+    -webkit-user-select: text;
+    -moz-user-select: text;
+    -ms-user-select: text;
 }
 
 .cv-download {
