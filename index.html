@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Nguyễn Dương Minh Hoàng - Video Editor & Content Creator Portfolio">
+    <title>Hoang Portfolio - Video Editor & Content Creator</title>
+    
+    <!-- Resource Hints for Performance -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+    <link rel="dns-prefetch" href="https://fonts.googleapis.com">
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- Preload critical assets -->
+    <link rel="preload" href="./assets/avt.jpg" as="image">
+    <link rel="preload" href="./assets/CHILLCUNGLGTV/C1.mp4" as="video" type="video/mp4">
+</head>
+<body>
+    <!-- Header Mini (Top Bar) -->
+    <div class="header-mini" id="header-mini">
+        <div class="container">
+            <div class="mini-content">
+                <img src="./assets/avt.jpg" alt="Avatar" class="mini-avatar">
+                <span class="mini-name">Nguyễn Dương Minh Hoàng</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- About Me Section -->
+    <section class="about-me" id="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-image">
+                    <img src="./assets/avt.jpg" alt="About Me" id="about-img">
+                </div>
+                <div class="about-text">
+                    <h2 class="about-title">Về Tôi</h2>
+                    <h3 class="about-subtitle">Video Editor & Content Creator</h3>
+                    <p class="about-description">
+                        Tôi hiện tại đang là sinh viên năm 4 ngành Truyền thông với 3 năm kinh nghiệm thực tế trong lĩnh vực sáng tạo nội dung, social media và làm việc cùng nghệ sĩ. Thành thạo quay – dựng video, chụp ảnh, thiết kế hình ảnh. Từng tham gia sản xuất nhiều chiến dịch truyền thông, giúp tăng tương tác và xây dựng hình ảnh thương hiệu cá nhân. Mong muốn được phát triển tại môi trường năng động, sáng tạo và định hướng truyền thông chuyên nghiệp.
+                    </p>
+                    <div class="skills-highlight">
+                        <div class="skill-item">
+                            <span class="skill-number">100+</span>
+                            <span class="skill-label">Video Projects</span>
+                        </div>
+                        <div class="skill-item">
+                            <span class="skill-number">3+</span>
+                            <span class="skill-label">Years Experience</span>
+                        </div>
+                        <div class="skill-item">
+                            <span class="skill-number">10M+</span>
+                            <span class="skill-label">Total Views</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2) Projects / Experiences Section -->
+    <section class="projects" id="projects">
+        <div class="container">
+            <h2 class="section-title">Video Portfolio</h2>
+            
+            <!-- Project 3: CHILL CÙNG LGTV (Now First) -->
+            <div class="project-section" data-animation="fade-up">
+                <h3 class="project-section-title">CHILL CÙNG LGTV</h3>
+                <div class="main-video-container">
+                    <div class="main-video">
+                        <video id="mainVideo3" autoplay muted loop playsinline>
+                            <source src="./assets/CHILLCUNGLGTV/C1.mp4" type="video/mp4">
+                        </video>
+                        <div class="video-pause-overlay" onclick="togglePlayPause('mainVideo3')">
+                            <i class="fas fa-pause"></i>
+                        </div>
+                        <div class="video-controls">
+                            <button class="volume-btn" onclick="toggleMute('mainVideo3')">
+                                <i class="fas fa-volume-mute"></i>
+                            </button>
+                            <input type="range" class="volume-slider" min="0" max="100" value="0" 
+                                   onchange="changeVolume('mainVideo3', this.value)">
+                        </div>
+                    </div>
+                    <div class="main-content">
+                        <div class="content-text">
+                            <h4 class="mainTitle3">Edit Video: CHILL CÙNG LGTV</h4>
+                            <p class="mainDescription3">Quay và dựng các video review, hướng dẫn sử dụng và giới thiệu sản phẩm TV đăng tải trên kênh Chill cùng LGTV. Thực hiện toàn bộ hậu kỳ: cắt dựng, chỉnh màu, chèn âm thanh – hiệu ứng để nội dung rõ ràng, dễ tiếp cận với người xem phổ thông. Phối hợp cùng team nội dung để đảm bảo video đúng định hướng thương hiệu LG và phù hợp phong cách chia sẻ "chill – thân thiện". Tối ưu format video cho Facebook, giúp nội dung giữ chất lượng cao, mượt mà và tự nhiên trên nền tảng.</p>
+                        </div>
+                        <p class="mainRole3 project-role"><strong>Công cụ sử dụng:</strong> Premiere Pro - CapCut</p>
+                    </div>
+                </div>
+                <div class="project-thumbnails">
+                    <div class="thumbnail-item active" data-project="3" data-video="./assets/CHILLCUNGLGTV/C1.mp4" data-title="Edit Video: CHILL CÙNG LGTV" data-description="Quay và dựng các video review, hướng dẫn sử dụng và giới thiệu sản phẩm TV đăng tải trên kênh Chill cùng LGTV. Thực hiện toàn bộ hậu kỳ: cắt dựng, chỉnh màu, chèn âm thanh – hiệu ứng để nội dung rõ ràng, dễ tiếp cận với người xem phổ thông. Phối hợp cùng team nội dung để đảm bảo video đúng định hướng thương hiệu LG và phù hợp phong cách chia sẻ "chill – thân thiện". Tối ưu format video cho Facebook, giúp nội dung giữ chất lượng cao, mượt mà và tự nhiên trên nền tảng." data-role="Công cụ sử dụng: Premiere Pro - CapCut" data-tech='["Video Review", "Tutorial Content", "Facebook Optimization", "Brand Content"]'>
+                        <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="TV Review" class="thumbnail-img">
+                        <div class="thumbnail-overlay"><i class="fas fa-play"></i></div>
+                    </div>
+                    <div class="thumbnail-item" data-project="3" data-video="./assets/CHILLCUNGLGTV/C2.mp4" data-title="Edit Video: CHILL CÙNG LGTV" data-description="Quay và dựng các video review, hướng dẫn sử dụng và giới thiệu sản phẩm TV đăng tải trên kênh Chill cùng LGTV. Thực hiện toàn bộ hậu kỳ: cắt dựng, chỉnh màu, chèn âm thanh – hiệu ứng để nội dung rõ ràng, dễ tiếp cận với người xem phổ thông. Phối hợp cùng team nội dung để đảm bảo video đúng định hướng thương hiệu LG và phù hợp phong cách chia sẻ "chill – thân thiện". Tối ưu format video cho Facebook, giúp nội dung giữ chất lượng cao, mượt mà và tự nhiên trên nền tảng." data-role="Công cụ sử dụng: Premiere Pro - CapCut" data-tech='["Video Review", "Tutorial Content", "Facebook Optimization", "Brand Content"]'>
+                        <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Tutorial" class="thumbnail-img">
+                        <div class="thumbnail-overlay"><i class="fas fa-play"></i></div>
+                    </div>
+                    <div class="thumbnail-item" data-project="3" data-video="./assets/CHILLCUNGLGTV/C3.mp4" data-title="Edit Video: CHILL CÙNG LGTV" data-description="Quay và dựng các video review, hướng dẫn sử dụng và giới thiệu sản phẩm TV đăng tải trên kênh Chill cùng LGTV. Thực hiện toàn bộ hậu kỳ: cắt dựng, chỉnh màu, chèn âm thanh – hiệu ứng để nội dung rõ ràng, dễ tiếp cận với người xem phổ thông. Phối hợp cùng team nội dung để đảm bảo video đúng định hướng thương hiệu LG và phù hợp phong cách chia sẻ "chill – thân thiện". Tối ưu format video cho Facebook, giúp nội dung giữ chất lượng cao, mượt mà và tự nhiên trên nền tảng." data-role="Công cụ sử dụng: Premiere Pro - CapCut" data-tech='["Video Review", "Tutorial Content", "Facebook Optimization", "Brand Content"]'>
+                        <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Brand Content" class="thumbnail-img">
+                        <div class="thumbnail-overlay"><i class="fas fa-play"></i></div>
+                    </div>
+                    <div class="thumbnail-item" data-project="3" data-video="./assets/CHILLCUNGLGTV/C4.mp4" data-title="Edit Video: CHILL CÙNG LGTV" data-description="Quay và dựng các video review, hướng dẫn sử dụng và giới thiệu sản phẩm TV đăng tải trên kênh Chill cùng LGTV. Thực hiện toàn bộ hậu kỳ: cắt dựng, chỉnh màu, chèn âm thanh – hiệu ứng để nội dung rõ ràng, dễ tiếp cận với người xem phổ thông. Phối hợp cùng team nội dung để đảm bảo video đúng định hướng thương hiệu LG và phù hợp phong cách chia sẻ "chill – thân thiện". Tối ưu format video cho Facebook, giúp nội dung giữ chất lượng cao, mượt mà và tự nhiên trên nền tảng." data-role="Công cụ sử dụng: Premiere Pro - CapCut" data-tech='["Video Review", "Tutorial Content", "Facebook Optimization", "Brand Content"]'>
+                        <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Product Demo" class="thumbnail-img">
+                        <div class="thumbnail-overlay"><i class="fas fa-play"></i></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 2: GENZ VIỆT -->
+            <div class="project-section" data-animation="fade-up">
+                <h3 class="project-section-title">GENZ VIỆT</h3>
+                <div class="main-video-container vertical-video">
+                    <div class="main-video">
+                        <video id="mainVideo2" autoplay muted loop playsinline>
+                            <source src="./assets/GENZVIET/G1.mp4" type="video/mp4">
+                        </video>
+                        <div class="video-pause-overlay" onclick="togglePlayPause('mainVideo2')">
+                            <i class="fas fa-pause"></i>
+                        </div>
+                        <div class="video-controls">
+                            <button class="volume-btn" onclick="toggleMute('mainVideo2')">
+                                <i class="fas fa-volume-mute"></i>
+                            </button>
+                            <input type="range" class="volume-slider" min="0" max="100" value="0" 
+                                   onchange="changeVolume('mainVideo2', this.value)">
+                        </div>
+                    </div>
+                    <div class="main-content">
+                        <div class="content-text">
+                            <h4 class="mainTitle2">Edit Video - Talent Kênh GENZ VIỆT</h4>
+                            <p class="mainDescription2">Tham gia sản xuất các video quảng cáo, review sản phẩm, và chiến dịch thương hiệu cho các nhãn hàng hợp tác với GenZ. Phụ trách dựng hậu kỳ, cắt nhịp, color grading, motion text và sound design để phù hợp định hướng sáng tạo từng thương hiệu. Làm việc trực tiếp với team Creative để xây dựng concept hình ảnh & storytelling, đảm bảo mỗi video đều có tính nhận diện riêng. Một số video đạt hiệu quả viral cao, đóng góp vào tăng tỷ lệ tương tác trung bình 40–60% so với format thông thường. Ngoài dựng, còn đóng vai trò cố vấn về visual trend và lựa chọn nhạc / hiệu ứng âm thanh theo thị hiếu Gen Z.</p>
+                        </div>
+                        <p class="mainRole2 project-role"><strong>Công cụ sử dụng:</strong> Premiere Pro - CapCut</p>
+                    </div>
+                </div>
+                <div class="project-thumbnails">
+                    <div class="thumbnail-item active" data-project="2" data-video="./assets/GENZVIET/G1.mp4" data-title="Edit Video - Talent Kênh GENZ VIỆT" data-description="Tham gia sản xuất các video quảng cáo, review sản phẩm, và chiến dịch thương hiệu cho các nhãn hàng hợp tác với GenZ. Phụ trách dựng hậu kỳ, cắt nhịp, color grading, motion text và sound design để phù hợp định hướng sáng tạo từng thương hiệu. Làm việc trực tiếp với team Creative để xây dựng concept hình ảnh & storytelling, đảm bảo mỗi video đều có tính nhận diện riêng. Một số video đạt hiệu quả viral cao, đóng góp vào tăng tỷ lệ tương tác trung bình 40–60% so với format thông thường. Ngoài dựng, còn đóng vai trò cố vấn về visual trend và lựa chọn nhạc / hiệu ứng âm thanh theo thị hiếu Gen Z." data-role="Công cụ sử dụng: Premiere Pro - CapCut" data-tech='["Color Grading", "Motion Text", "Sound Design", "Brand Campaign"]'>
+                        <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Brand Campaign" class="thumbnail-img">
+                        <div class="thumbnail-overlay"><i class="fas fa-play"></i></div>
+                    </div>
+                    <div class="thumbnail-item" data-project="2" data-video="./assets/GENZVIET/G2.mp4" data-title="Edit Video - Talent Kênh GENZ VIỆT" data-description="Tham gia sản xuất các video quảng cáo, review sản phẩm, và chiến dịch thương hiệu cho các nhãn hàng hợp tác với GenZ. Phụ trách dựng hậu kỳ, cắt nhịp, color grading, motion text và sound design để phù hợp định hướng sáng tạo từng thương hiệu. Làm việc trực tiếp với team Creative để xây dựng concept hình ảnh & storytelling, đảm bảo mỗi video đều có tính nhận diện riêng. Một số video đạt hiệu quả viral cao, đóng góp vào tăng tỷ lệ tương tác trung bình 40–60% so với format thông thường. Ngoài dựng, còn đóng vai trò cố vấn về visual trend và lựa chọn nhạc / hiệu ứng âm thanh theo thị hiếu Gen Z." data-role="Công cụ sử dụng: Premiere Pro - CapCut" data-tech='["Color Grading", "Motion Text", "Sound Design", "Brand Campaign"]'>
+                        <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Creative Concept" class="thumbnail-img">
+                        <div class="thumbnail-overlay"><i class="fas fa-play"></i></div>
+                    </div>
+                    <div class="thumbnail-item" data-project="2" data-video="./assets/GENZVIET/G3.mp4" data-title="Edit Video - Talent Kênh GENZ VIỆT" data-description="Tham gia sản xuất các video quảng cáo, review sản phẩm, và chiến dịch thương hiệu cho các nhãn hàng hợp tác với GenZ. Phụ trách dựng hậu kỳ, cắt nhịp, color grading, motion text và sound design để phù hợp định hướng sáng tạo từng thương hiệu. Làm việc trực tiếp với team Creative để xây dựng concept hình ảnh & storytelling, đảm bảo mỗi video đều có tính nhận diện riêng. Một số video đạt hiệu quả viral cao, đóng góp vào tăng tỷ lệ tương tác trung bình 40–60% so với format thông thường. Ngoài dựng, còn đóng vai trò cố vấn về visual trend và lựa chọn nhạc / hiệu ứng âm thanh theo thị hiếu Gen Z." data-role="Công cụ sử dụng: Premiere Pro - CapCut" data-tech='["Color Grading", "Motion Text", "Sound Design", "Brand Campaign"]'>
+                        <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Viral Content" class="thumbnail-img">
+                        <div class="thumbnail-overlay"><i class="fas fa-play"></i></div>
+                    </div>
+                    <div class="thumbnail-item" data-project="2" data-video="./assets/GENZVIET/G4.mp4" data-title="Edit Video - Talent Kênh GENZ VIỆT" data-description="Tham gia sản xuất các video quảng cáo, review sản phẩm, và chiến dịch thương hiệu cho các nhãn hàng hợp tác với GenZ. Phụ trách dựng hậu kỳ, cắt nhịp, color grading, motion text và sound design để phù hợp định hướng sáng tạo từng thương hiệu. Làm việc trực tiếp với team Creative để xây dựng concept hình ảnh & storytelling, đảm bảo mỗi video đều có tính nhận diện riêng. Một số video đạt hiệu quả viral cao, đóng góp vào tăng tỷ lệ tương tác trung bình 40–60% so với format thông thường. Ngoài dựng, còn đóng vai trò cố vấn về visual trend và lựa chọn nhạc / hiệu ứng âm thanh theo thị hiếu Gen Z." data-role="Công cụ sử dụng: Premiere Pro - CapCut" data-tech='["Color Grading", "Motion Text", "Sound Design", "Brand Campaign"]'>
+                        <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Viral Content" class="thumbnail-img">
+                        <div class="thumbnail-overlay"><i class="fas fa-play"></i></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 4: THEGIOIIMPLANT -->
+            <div class="project-section" data-animation="fade-up">
+                <h3 class="project-section-title">THEGIOIIMPLANT</h3>
+                <div class="main-video-container vertical-video">
+                    <div class="main-video">
+                        <video id="mainVideo4" autoplay muted loop playsinline>
+                            <source src="./assets/THEGIOIIMPLANT/T1.mp4" type="video/mp4">
+                        </video>
+                        <div class="video-pause-overlay" onclick="togglePlayPause('mainVideo4')">
+                            <i class="fas fa-pause"></i>
+                        </div>
+                        <div class="video-controls">
+                            <button class="volume-btn" onclick="toggleMute('mainVideo4')">
+                                <i class="fas fa-volume-mute"></i>
+                            </button>
+                            <input type="range" class="volume-slider" min="0" max="100" value="0" 
+                                   onchange="changeVolume('mainVideo4', this.value)">
+                        </div>
+                    </div>
+                    <div class="main-content">
+                        <div class="content-text">
+                            <h4 class="mainTitle4">Edit Video: THEGIOIIMPLANT</h4>
+                            <p class="mainDescription4">Quay và dựng các video quảng cáo, giới thiệu dịch vụ và quy trình điều trị cho thương hiệu nha khoa Thế Giới Implant. Thực hiện chỉnh màu, ánh sáng, âm thanh và hậu kỳ để đảm bảo hình ảnh chuyên nghiệp, phù hợp lĩnh vực y tế. Phối hợp với ekip sản xuất trong quá trình ghi hình tại phòng khám để đảm bảo góc quay và bố cục đạt tiêu chuẩn thẩm mỹ. Tối ưu video cho các nền tảng TikTok giúp tăng hiệu quả nhận diện thương hiệu trực tuyến.</p>
+                        </div>
+                        <p class="mainRole4 project-role"><strong>Công cụ sử dụng:</strong> Premiere Pro - CapCut</p>
+                    </div>
+                </div>
+                <div class="project-thumbnails">
+                    <div class="thumbnail-item active" data-project="4" data-video="./assets/THEGIOIIMPLANT/T1.mp4" data-title="Edit Video: THEGIOIIMPLANT" data-description="Quay và dựng các video quảng cáo, giới thiệu dịch vụ và quy trình điều trị cho thương hiệu nha khoa Thế Giới Implant. Thực hiện chỉnh màu, ánh sáng, âm thanh và hậu kỳ để đảm bảo hình ảnh chuyên nghiệp, phù hợp lĩnh vực y tế. Phối hợp với ekip sản xuất trong quá trình ghi hình tại phòng khám để đảm bảo góc quay và bố cục đạt tiêu chuẩn thẩm mỹ. Tối ưu video cho các nền tảng TikTok giúp tăng hiệu quả nhận diện thương hiệu trực tuyến." data-role="Công cụ sử dụng: Premiere Pro - CapCut" data-tech='["Medical Content", "Professional Video", "TikTok Optimization", "Healthcare Branding"]'>
+                        <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Medical Education" class="thumbnail-img">
+                        <div class="thumbnail-overlay"><i class="fas fa-play"></i></div>
+                    </div>
+                    <div class="thumbnail-item" data-project="4" data-video="./assets/THEGIOIIMPLANT/T2.mp4" data-title="Edit Video: THEGIOIIMPLANT" data-description="Quay và dựng các video quảng cáo, giới thiệu dịch vụ và quy trình điều trị cho thương hiệu nha khoa Thế Giới Implant. Thực hiện chỉnh màu, ánh sáng, âm thanh và hậu kỳ để đảm bảo hình ảnh chuyên nghiệp, phù hợp lĩnh vực y tế. Phối hợp với ekip sản xuất trong quá trình ghi hình tại phòng khám để đảm bảo góc quay và bố cục đạt tiêu chuẩn thẩm mỹ. Tối ưu video cho các nền tảng TikTok giúp tăng hiệu quả nhận diện thương hiệu trực tuyến." data-role="Công cụ sử dụng: Premiere Pro - CapCut" data-tech='["Medical Content", "Professional Video", "TikTok Optimization", "Healthcare Branding"]'>
+                        <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="3D Implant Process" class="thumbnail-img">
+                        <div class="thumbnail-overlay"><i class="fas fa-play"></i></div>
+                    </div>
+                    <div class="thumbnail-item" data-project="4" data-video="./assets/THEGIOIIMPLANT/T3.mp4" data-title="Edit Video: THEGIOIIMPLANT" data-description="Quay và dựng các video quảng cáo, giới thiệu dịch vụ và quy trình điều trị cho thương hiệu nha khoa Thế Giới Implant. Thực hiện chỉnh màu, ánh sáng, âm thanh và hậu kỳ để đảm bảo hình ảnh chuyên nghiệp, phù hợp lĩnh vực y tế. Phối hợp với ekip sản xuất trong quá trình ghi hình tại phòng khám để đảm bảo góc quay và bố cục đạt tiêu chuẩn thẩm mỹ. Tối ưu video cho các nền tảng TikTok giúp tăng hiệu quả nhận diện thương hiệu trực tuyến." data-role="Công cụ sử dụng: Premiere Pro - CapCut" data-tech='["Medical Content", "Professional Video", "TikTok Optimization", "Healthcare Branding"]'>
+                        <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Care Instructions" class="thumbnail-img">
+                        <div class="thumbnail-overlay"><i class="fas fa-play"></i></div>
+                    </div>
+                    <div class="thumbnail-item" data-project="4" data-video="./assets/THEGIOIIMPLANT/T4.mp4" data-title="Edit Video: THEGIOIIMPLANT" data-description="Quay và dựng các video quảng cáo, giới thiệu dịch vụ và quy trình điều trị cho thương hiệu nha khoa Thế Giới Implant. Thực hiện chỉnh màu, ánh sáng, âm thanh và hậu kỳ để đảm bảo hình ảnh chuyên nghiệp, phù hợp lĩnh vực y tế. Phối hợp với ekip sản xuất trong quá trình ghi hình tại phòng khám để đảm bảo góc quay và bố cục đạt tiêu chuẩn thẩm mỹ. Tối ưu video cho các nền tảng TikTok giúp tăng hiệu quả nhận diện thương hiệu trực tuyến." data-role="Công cụ sử dụng: Premiere Pro - CapCut" data-tech='["Medical Content", "Professional Video", "TikTok Optimization", "Healthcare Branding"]'>
+                        <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Care Instructions" class="thumbnail-img">
+                        <div class="thumbnail-overlay"><i class="fas fa-play"></i></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 1: MINH TUẤN MOBILE -->
+            <div class="project-section" data-animation="fade-up">
+                <h3 class="project-section-title">MINH TUẤN MOBILE</h3>
+                <div class="main-video-container vertical-video">
+                    <div class="main-video">
+                        <video id="mainVideo1" autoplay muted loop playsinline>
+                            <source src="./assets/MINH TUẤN MOBILE/M1.mp4" type="video/mp4">
+                        </video>
+                        <div class="video-pause-overlay" onclick="togglePlayPause('mainVideo1')">
+                            <i class="fas fa-pause"></i>
+                        </div>
+                        <div class="video-controls">
+                            <button class="volume-btn" onclick="toggleMute('mainVideo1')">
+                                <i class="fas fa-volume-mute"></i>
+                            </button>
+                            <input type="range" class="volume-slider" min="0" max="100" value="0" 
+                                   onchange="changeVolume('mainVideo1', this.value)">
+                        </div>
+                    </div>
+                    <div class="main-content">
+                        <div class="content-text">
+                            <h4 class="mainTitle1">Edit Video - Talent Kênh MINH TUẤN MOBILE</h4>
+                            <p class="mainDescription1">Lên ý tưởng, quay và dựng các video review, unbox, trải nghiệm sản phẩm công nghệ theo xu hướng social. Trực tiếp lên hình trong các video (Talent) và phối hợp với team marketing để đảm bảo nội dung tự nhiên, thu hút. Chịu trách nhiệm toàn bộ quá trình sản xuất video: từ quay, dựng, chỉnh màu, chèn âm thanh và hiệu ứng theo định hướng thương hiệu. Sáng tạo nội dung ngắn (Reels, TikTok, YouTube Shorts) nhằm tăng tương tác và nhận diện thương hiệu. Theo dõi insight người xem, điều chỉnh format video để tối ưu lượt reach và thời gian xem. Một số video đạt hơn 100K lượt xem và tăng đáng kể lượng người theo dõi kênh.</p>
+                        </div>
+                        <p class="mainRole1 project-role"><strong>Công cụ sử dụng:</strong> Premiere Pro - CapCut</p>
+                    </div>
+                </div>
+                <div class="project-thumbnails">
+                    <div class="thumbnail-item active" data-project="1" data-video="./assets/MINH TUẤN MOBILE/M1.mp4" data-title="Edit Video - Talent Kênh MINH TUẤN MOBILE" data-description="Lên ý tưởng, quay và dựng các video review, unbox, trải nghiệm sản phẩm công nghệ theo xu hướng social. Trực tiếp lên hình trong các video (Talent) và phối hợp với team marketing để đảm bảo nội dung tự nhiên, thu hút. Chịu trách nhiệm toàn bộ quá trình sản xuất video: từ quay, dựng, chỉnh màu, chèn âm thanh và hiệu ứng theo định hướng thương hiệu. Sáng tạo nội dung ngắn (Reels, TikTok, YouTube Shorts) nhằm tăng tương tác và nhận diện thương hiệu. Theo dõi insight người xem, điều chỉnh format video để tối ưu lượt reach và thời gian xem. Một số video đạt hơn 100K lượt xem và tăng đáng kể lượng người theo dõi kênh." data-role="Công cụ sử dụng: Premiere Pro - CapCut" data-tech='["Video Review", "Unboxing", "Content Creation", "Social Media"]'>
+                        <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Review Video" class="thumbnail-img">
+                        <div class="thumbnail-overlay"><i class="fas fa-play"></i></div>
+                    </div>
+                    <div class="thumbnail-item" data-project="1" data-video="./assets/MINH TUẤN MOBILE/M2.mp4" data-title="Edit Video - Talent Kênh MINH TUẤN MOBILE" data-description="Lên ý tưởng, quay và dựng các video review, unbox, trải nghiệm sản phẩm công nghệ theo xu hướng social. Trực tiếp lên hình trong các video (Talent) và phối hợp với team marketing để đảm bảo nội dung tự nhiên, thu hút. Chịu trách nhiệm toàn bộ quá trình sản xuất video: từ quay, dựng, chỉnh màu, chèn âm thanh và hiệu ứng theo định hướng thương hiệu. Sáng tạo nội dung ngắn (Reels, TikTok, YouTube Shorts) nhằm tăng tương tác và nhận diện thương hiệu. Theo dõi insight người xem, điều chỉnh format video để tối ưu lượt reach và thời gian xem. Một số video đạt hơn 100K lượt xem và tăng đáng kể lượng người theo dõi kênh." data-role="Công cụ sử dụng: Premiere Pro - CapCut" data-tech='["Video Review", "Unboxing", "Content Creation", "Social Media"]'>
+                        <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Short Content" class="thumbnail-img">
+                        <div class="thumbnail-overlay"><i class="fas fa-play"></i></div>
+                    </div>
+                    <div class="thumbnail-item" data-project="1" data-video="./assets/MINH TUẤN MOBILE/M3.mp4" data-title="Edit Video - Talent Kênh MINH TUẤN MOBILE" data-description="Lên ý tưởng, quay và dựng các video review, unbox, trải nghiệm sản phẩm công nghệ theo xu hướng social. Trực tiếp lên hình trong các video (Talent) và phối hợp với team marketing để đảm bảo nội dung tự nhiên, thu hút. Chịu trách nhiệm toàn bộ quá trình sản xuất video: từ quay, dựng, chỉnh màu, chèn âm thanh và hiệu ứng theo định hướng thương hiệu. Sáng tạo nội dung ngắn (Reels, TikTok, YouTube Shorts) nhằm tăng tương tác và nhận diện thương hiệu. Theo dõi insight người xem, điều chỉnh format video để tối ưu lượt reach và thời gian xem. Một số video đạt hơn 100K lượt xem và tăng đáng kể lượng người theo dõi kênh." data-role="Công cụ sử dụng: Premiere Pro - CapCut" data-tech='["Video Review", "Unboxing", "Content Creation", "Social Media"]'>
+                        <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Unboxing" class="thumbnail-img">
+                        <div class="thumbnail-overlay"><i class="fas fa-play"></i></div>
+                    </div>
+                    <div class="thumbnail-item" data-project="1" data-video="./assets/MINH TUẤN MOBILE/M4.mp4" data-title="Edit Video - Talent Kênh MINH TUẤN MOBILE" data-description="Lên ý tưởng, quay và dựng các video review, unbox, trải nghiệm sản phẩm công nghệ theo xu hướng social. Trực tiếp lên hình trong các video (Talent) và phối hợp với team marketing để đảm bảo nội dung tự nhiên, thu hút. Chịu trách nhiệm toàn bộ quá trình sản xuất video: từ quay, dựng, chỉnh màu, chèn âm thanh và hiệu ứng theo định hướng thương hiệu. Sáng tạo nội dung ngắn (Reels, TikTok, YouTube Shorts) nhằm tăng tương tác và nhận diện thương hiệu. Theo dõi insight người xem, điều chỉnh format video để tối ưu lượt reach và thời gian xem. Một số video đạt hơn 100K lượt xem và tăng đáng kể lượng người theo dõi kênh." data-role="Công cụ sử dụng: Premiere Pro - CapCut" data-tech='["Video Review", "Unboxing", "Content Creation", "Social Media"]'>
+                        <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Unboxing" class="thumbnail-img">
+                        <div class="thumbnail-overlay"><i class="fas fa-play"></i></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3) Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <h2 class="section-title">Liên Hệ Với Tôi</h2>
+            <div class="contact-content">
+                <div class="social-media">
+                    <h3>Kết nối với tôi</h3>
+                    <div class="social-icons">
+                        <a href="https://www.facebook.com/minhhoang.nguyenduong.7/?locale=vi_VN" class="social-icon facebook" target="_blank">
+                            <i class="fab fa-facebook-f"></i>
+                            <span>Facebook</span>
+                        </a>
+                        <a href="https://www.instagram.com/khaivody.mh/" class="social-icon instagram" target="_blank">
+                            <i class="fab fa-instagram"></i>
+                            <span>Instagram</span>
+                        </a>
+                        <a href="https://t.me/KhaiVody" class="social-icon telegram" target="_blank">
+                            <i class="fab fa-telegram-plane"></i>
+                            <span>Telegram</span>
+                        </a>
+                    </div>
+                    
+                    <div class="full-project-btn-container">
+                        <a href="https://drive.google.com/drive/u/0/folders/1IUkuXhhD-bu_V2sY3MWpS-HkZhWQv8bI" class="full-project-btn" target="_blank">
+                            <i class="fas fa-folder-open"></i>
+                            <span>Xem Đầy Đủ Dự Án</span>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="contact-info">
+                    <div class="info-item">
+                        <i class="fas fa-user"></i>
+                        <div>
+                            <h4>Họ tên</h4>
+                            <p>Nguyễn Dương Minh Hoàng</p>
+                        </div>
+                    </div>
+                    
+                    <div class="info-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h4>Email</h4>
+                            <p>Hoang.ndm2409@gmail.com</p>
+                        </div>
+                    </div>
+                    
+                    <div class="info-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h4>Số điện thoại</h4>
+                            <p>0906855704</p>
+                        </div>
+                    </div>
+                    
+                    <div class="info-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h4>Địa chỉ</h4>
+                            <p>TP. Hồ Chí Minh, Việt Nam</p>
+                        </div>
+                    </div>
+                    
+                    <div class="cv-download">
+                        <button class="download-btn" onclick="downloadCV()">
+                            <i class="fas fa-download"></i>
+                            <span>Tải CV</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="script.js" defer></script>
+
+</body>
+</html>
